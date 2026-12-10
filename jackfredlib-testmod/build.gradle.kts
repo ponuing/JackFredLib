@@ -18,7 +18,7 @@ loom {
         ideConfigGenerated(true)
         name("Test Mod Client")
 
-        programArgs.addAll("--username JackFred".split(" "))
+        programArgs("--username", "JackFred")
     }
 }
 
@@ -66,10 +66,6 @@ dependencies {
     implementation("commons-io:commons-io:${properties["commons_io_version"]}")
 
     // modRuntimeOnly("com.terraformersmc:modmenu:${properties["modmenu_version"]}")
-}
-
-tasks.withType<JavaCompile>().configureEach {
-    options.release.set(21)
 }
 
 tasks.test {

@@ -2,7 +2,6 @@ package red.jackf.jackfredlib.client.api.toasts;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import org.apache.http.util.Args;
 import org.jetbrains.annotations.Nullable;
@@ -139,7 +138,7 @@ public interface ToastIcon {
      */
     static int slotsToHeight(int toastSlots) {
         Args.check(toastSlots >= 1 && toastSlots <= 5, "Toast Slots must be between 1 and 5");
-        return Mth.clamp(toastSlots, 1, 5) * 32 - 12;
+        return Math.clamp(toastSlots, 1, 5) * 32 - 12;
     }
 
     //////////////////

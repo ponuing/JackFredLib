@@ -115,9 +115,9 @@ public final class ColourImpl implements Colour {
     @Override
     public Colour scaleBrightness(float factor) {
         return Colour.fromARGB(this.a(),
-                (int) Mth.clamp(this.r() * factor, 0, 255),
-                (int) Mth.clamp(this.g() * factor, 0, 255),
-                (int) Mth.clamp(this.b() * factor, 0, 255)
+                (int) Math.clamp(this.r() * factor, 0, 255),
+                (int) Math.clamp(this.g() * factor, 0, 255),
+                (int) Math.clamp(this.b() * factor, 0, 255)
         );
     }
 

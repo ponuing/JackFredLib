@@ -2,7 +2,6 @@ package red.jackf.jackfredlib.client.impl.toasts.icon;
 
 import com.google.common.collect.ImmutableList;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import org.apache.http.util.Args;
 import red.jackf.jackfredlib.client.api.toasts.CustomToast;
@@ -27,7 +26,7 @@ public class ItemStackIcon implements ToastIcon {
     public void render(CustomToast toast, GuiGraphicsExtractor graphics, int x, int y) {
         int scale = 2 * sizeInSlots - 1;
 
-        int index = Mth.clamp((int) (toast.getProgress() * this.items.size()), 0, this.items.size() - 1);
+        int index = Math.clamp((int) (toast.getProgress() * this.items.size()), 0, this.items.size() - 1);
 
         graphics.pose().pushMatrix();
         graphics.pose().translate(x + INSET, y + INSET);

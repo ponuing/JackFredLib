@@ -8,7 +8,7 @@ import red.jackf.GenerateChangelogTask
 import red.jackf.UpdateDependenciesTask
 
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.15-SNAPSHOT" apply false
+    id("net.fabricmc.fabric-loom") version "1.19-SNAPSHOT" apply false
     id("com.github.breadmoirai.github-release") version "2.4.1" apply false
     id("org.ajoberstar.grgit") version "5.2.1"
     id("maven-publish")

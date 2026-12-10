@@ -1,8 +1,6 @@
 package red.jackf.jackfredlib.testmod.client;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.world.scores.TeamColor;
@@ -10,7 +8,7 @@ import net.minecraft.world.scores.TeamColor;
 public class LyingTeamsGrabber {
     public static void setup() {
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("jackfredlib-testmod", "lying_teams_grabber"),
-                (GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) -> {
+                graphics -> {
                     var level = Minecraft.getInstance().level;
                     if (level == null) return;
                     int i = 35;

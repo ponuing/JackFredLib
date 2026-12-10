@@ -4,7 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.toasts.ToastManager;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.metadata.gui.GuiMetadataSection;
 import net.minecraft.client.resources.metadata.gui.GuiSpriteScaling;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -127,7 +127,7 @@ public class CustomToastImpl implements CustomToast {
         if (progress >= 1f && progressCompleteTime == -1) progressCompleteTime = timeVisible;
 
         // background
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+        graphics.blitSprite(GuiPipeline.TEXTURED,
                 format.texture(),
                 0,
                 0,
@@ -183,7 +183,7 @@ public class CustomToastImpl implements CustomToast {
     }
 
     public void setProgress(float progress) {
-        this.progress = Mth.clamp(progress, 0F, 1F);
+        this.progress = Math.clamp(progress, 0F, 1F);
         if (this.progress < 1f) this.progressCompleteTime = -1;
     }
 

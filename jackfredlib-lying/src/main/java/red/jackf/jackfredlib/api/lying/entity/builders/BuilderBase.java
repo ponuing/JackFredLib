@@ -111,7 +111,7 @@ public abstract class BuilderBase<E extends Entity, B extends BuilderBase<E, B>>
      */
     public B rotation(float xRot, float yRot) {
         float yaw = Mth.positiveModulo(yRot, 360.0F);
-        float pitch = Mth.clamp(xRot, -90.0F, 90.0F);
+        float pitch = Math.clamp(xRot, -90.0F, 90.0F);
 
         double x = this.entity.getX();
         double y = this.entity.getY();

@@ -1,6 +1,7 @@
 package red.jackf.jackfredlib.impl.colour;
 
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.component.FireworkExplosion;
 import red.jackf.jackfredlib.api.colour.Colour;
 
 import java.util.Arrays;
@@ -9,7 +10,7 @@ import java.util.stream.Collectors;
 
 public class ColourUtils {
     private static final Map<DyeColor, Colour> COLOUR_MAP = Arrays.stream(DyeColor.values())
-            .collect(Collectors.toMap(c -> c, c -> Colour.fromInt(c.getFireworkColor())));
+            .collect(Collectors.toMap(c -> c, c -> Colour.fromInt(FireworkExplosion.defaultFireworkTint(c))));
 
     private static double distance(Colour a, Colour b) {
         final double factor = 2.0;

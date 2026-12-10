@@ -1,7 +1,7 @@
 package red.jackf.jackfredlib.testmod;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
@@ -31,13 +31,13 @@ public class RepeatableArgumentsTest {
 
             dispatcher.register(literal("repeatableArgs").then(
                     literal("int").then(
-                            argument("int", IntegerArgumentType.integer())
+                            argument("int", IntegerArgument.integer())
                                     .redirect(root, ctx -> ESD.withCustom(ctx, DEFINITION, multiArg ->
                                             multiArg.ints.add(ctx.getArgument("int", Integer.class))
                                     ))
                     )).then(
                     literal("str").then(
-                            argument("str", StringArgumentType.word())
+                            argument("str", StringArgument.word())
                                     .redirect(root, ctx -> ESD.withCustom(ctx, DEFINITION, multiArg ->
                                             multiArg.strs.add(ctx.getArgument("str", String.class))
                                     ))

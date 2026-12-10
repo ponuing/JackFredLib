@@ -3,7 +3,6 @@ package red.jackf.jackfredlib.api.lying.entity.builders.display;
 import com.mojang.math.Transformation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Brightness;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.phys.Vec3;
@@ -101,7 +100,7 @@ public abstract class DisplayBuilder<E extends Display, B extends DisplayBuilder
      * @implNote Default: No override, meaning the display entity takes the light level from its current world position
      */
     public B brightness(int block, int sky) {
-        ((DisplayAccessor) this.entity).jflib$setBrightnessOverride(new Brightness(Mth.clamp(block, 0, 15), Mth.clamp(sky, 0, 15)));
+        ((DisplayAccessor) this.entity).jflib$setBrightnessOverride(new Brightness(Math.clamp(block, 0, 15), Math.clamp(sky, 0, 15)));
         return self();
     }
 
@@ -128,7 +127,7 @@ public abstract class DisplayBuilder<E extends Display, B extends DisplayBuilder
      * @implNote Default: 0 (no shadow).
      */
     public B shadowRadius(float shadowRadius) {
-        ((DisplayAccessor) this.entity).jflib$setShadowRadius(Mth.clamp(shadowRadius, 0, 64));
+        ((DisplayAccessor) this.entity).jflib$setShadowRadius(Math.clamp(shadowRadius, 0, 64));
         return self();
     }
 

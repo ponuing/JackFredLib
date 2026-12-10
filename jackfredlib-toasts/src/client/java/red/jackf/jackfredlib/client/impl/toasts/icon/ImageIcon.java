@@ -1,7 +1,7 @@
 package red.jackf.jackfredlib.client.impl.toasts.icon;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import org.apache.http.util.Args;
 import red.jackf.jackfredlib.client.api.toasts.CustomToast;
@@ -54,8 +54,8 @@ public class ImageIcon implements ToastIcon {
 
     @Override
     public void render(CustomToast toast, GuiGraphicsExtractor graphics, int x, int y) {
-        // Use RenderPipelines.GUI_TEXTURED — GuiGraphics expects a RenderPipeline constant here.
-        graphics.blit(RenderPipelines.GUI_TEXTURED,
+        // Use GuiPipeline.TEXTURED — GuiGraphics expects a RenderPipeline constant here.
+        graphics.blit(GuiPipeline.TEXTURED,
                 location,
                 x, y,
                 uOffset, vOffset,

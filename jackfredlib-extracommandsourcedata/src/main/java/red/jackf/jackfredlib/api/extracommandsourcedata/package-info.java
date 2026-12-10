@@ -44,7 +44,7 @@
  *  var root = dispatcher.register(literal("intCollector"));
  *
  *  dispatcher.register(literal("intCollector").then(
- *      argument("int", IntegerArgumentType.integer())
+ *      argument("int", IntegerArgument.integer())
  *          .redirect(root, ctx -> ESD.withCustom(ctx, MYDATA, myData -> {
  *              myData.addInt(ctx.getArgument("int", Integer.class));
  *          }))

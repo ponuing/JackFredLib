@@ -3,7 +3,6 @@ package red.jackf.jackfredlib.api.lying.entity.builders.display;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.EntityTypes;
 import org.jetbrains.annotations.ApiStatus;
@@ -78,7 +77,7 @@ public class TextDisplayBuilder extends DisplayBuilder<Display.TextDisplay, Text
      * @see #backgroundColour(int)
      */
     public TextDisplayBuilder textOpacity(int opacity) {
-        ((TextDisplayAccessor) this.entity).jflib$setTextOpacity((byte) Mth.clamp(opacity, 0, 255));
+        ((TextDisplayAccessor) this.entity).jflib$setTextOpacity((byte) Math.clamp(opacity, 0, 255));
         return self();
     }
 

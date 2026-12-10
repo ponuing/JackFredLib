@@ -5,7 +5,6 @@ import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
@@ -114,7 +113,7 @@ public class ToastTest {
 
                 Toasts.INSTANCE.send(ToastBuilder.builder(ToastFormat.DARK, literal("Mine 5 stone!"))
                         .withIcon(ToastIcon.item(Items.STONE.getDefaultInstance()))
-                        .progressPuller(ignored -> Optional.of(Mth.clamp(((float) stoneMined / 5), 0, 1f)))
+                        .progressPuller(ignored -> Optional.of(Math.clamp(((float) stoneMined / 5), 0, 1f)))
                         .expiresWhenProgressComplete(1000L)
                         .build());
             } else if (stack.is(Items.IRON_INGOT)) {
