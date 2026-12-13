@@ -48,7 +48,9 @@ public class CoordinateGrabber {
             ));
         // LAN server
         } else if (serverData.isLan()) {
-            String motd = serverData.motd.getString();
+            // motd is only filled in by a ping or the server's status packet, neither of which has happened yet when
+            // joining; the entry's name is the motd from the LAN broadcast
+            String motd = serverData.motd != null ? serverData.motd.getString() : serverData.name;
             return Optional.of(new Coordinate.Lan(
                     "lan/" + Sanitizer.sanitize(motd),
                     "LAN: " + motd
